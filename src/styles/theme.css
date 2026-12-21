@@ -1,49 +1,18 @@
-/*
-  ============================================================
-  PALETA DE CORES: EDITE SÓ ESTE ARQUIVO PARA TROCAR O VISUAL
-  ============================================================
-  Mude os valores hexadecimais abaixo e o site inteiro acompanha.
-  Nenhuma cor está escrita "no braço" nos componentes.
-
-  Dica: mantenha bom contraste entre --brand e --brand-foreground
-  (o texto dos botões). Teste em https://webaim.org/resources/contrastchecker/
-*/
-
 :root {
-  /* Fundo geral da página */
-  --background: #fff8f5;
-  /* Texto principal */
-  --foreground: #2a1f1f;
-  /* Blocos de fundo alternados (seções "suaves") */
-  --surface: #f8e9e4;
-  /* Texto secundário / legendas */
-  --muted: #6f5f5d;
-  /* Linhas e bordas finas */
-  --line: #ecd8d2;
-
-  /* Cor da marca: botões, destaques, links */
-  --brand: #b76e79;
-  /* Versão mais escura da marca: hover dos botões */
-  --brand-strong: #96525d;
-  /* Texto sobre a cor da marca (ex.: texto dentro do botão) */
-  --brand-foreground: #ffffff;
-
-  /* Detalhe sofisticado: filetes, ícones, números */
-  --accent: #b8934f;
-
-  /* Seção escura (CTA final e rodapé) */
-  --dark: #2a1f1f;
-  --dark-foreground: #fff8f5;
-
-  /* Botão do WhatsApp (pode manter o verde oficial para reconhecimento) */
-  --whatsapp: #1c9a50;
-  --whatsapp-strong: #157a3f;
+  --background: #f9f5f0;
+  --foreground: #30251f;
+  --surface: #f0e8df;
+  --muted: #75665d;
+  --line: #dfd3c8;
+  --brand: #794f45;
+  --brand-strong: #563a33;
+  --brand-foreground: #fffaf5;
+  --accent: #a47761;
+  --dark: #30251f;
+  --dark-foreground: #fff9f3;
+  --whatsapp: #206b51;
+  --whatsapp-strong: #18543f;
 }
-
-/*
-  Ponte entre as variáveis acima e as classes do Tailwind
-  (bg-brand, text-muted, border-line, etc.). Não precisa mexer aqui.
-*/
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,7 +27,6 @@
   --color-dark-foreground: var(--dark-foreground);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-strong: var(--whatsapp-strong);
-
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
