@@ -3,24 +3,19 @@
 
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
   }
-
-  html {
-    scroll-padding-top: 5rem;
-  }
-
+  html { scroll-padding-top: 6rem; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-
-  :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 3px;
-  }
+  ::selection { background: #dac7b8; color: #30251f; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+}
+@layer utilities {
+  .editorial-label { font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-accent); }
+  .editorial-heading { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1.12; letter-spacing: -.045em; }
 }
