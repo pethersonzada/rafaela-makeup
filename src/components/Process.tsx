@@ -4,7 +4,7 @@ export function Process() {
   return (
     <section id="como-funciona" className="bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        
+        <p className="editorial-label mb-5">04 / Sua experiência</p>
         <h2 className="editorial-heading max-w-2xl">Do primeiro contato ao <span className="italic text-brand">último detalhe.</span></h2>
         <ol className="mt-16 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => <li key={s.title} className="relative">
