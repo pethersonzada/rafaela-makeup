@@ -19,7 +19,7 @@ export async function Services() {
             <span className="font-serif text-3xl italic text-accent">{String(i + 1).padStart(2, "0")}.</span>
             <h3 className="mt-8 font-serif text-[1.65rem] leading-tight tracking-tight">{s.title}</h3>
             <p className="mt-4 flex-1 text-sm leading-7 text-muted">{s.description}</p>
-            <a href={whatsappLink("servicos")} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex self-start items-center gap-3 border-b border-brand pb-2 text-xs font-semibold uppercase tracking-[.11em] text-brand transition-all group-hover:gap-5">
+            <a href={whatsappLink("servicos", s.title)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex self-start items-center gap-3 border-b border-brand pb-2 text-xs font-semibold uppercase tracking-[.11em] text-brand transition-all group-hover:gap-5">
               {s.cta} <span aria-hidden="true">↗</span>
             </a>
           </li>
