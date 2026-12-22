@@ -25,18 +25,16 @@ export const metadata: Metadata = {
     template: `%s | ${site.displayName}`,
   },
   description: site.description,
-  alternates: { canonical: "/" },
   openGraph: {
     title: `${site.displayName} | Maquiagem profissional`,
     description: site.description,
     type: "website",
     locale: "pt_BR",
-    url: site.url,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f9f5f0",
+  themeColor: "#b76e79",
 };
 
 export default function RootLayout({
