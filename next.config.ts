@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   // Cache Components: pré-renderização estática + "use cache" com cacheLife
   cacheComponents: true,
+  partialPrefetching: true,
 };
 
 export default nextConfig;
