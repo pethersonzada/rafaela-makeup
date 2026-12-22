@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site, whatsappLink } from "@/config/site";
+import { whatsappLink } from "@/config/site";
 import { CtaButton } from "./CtaButton";
 
 const links = [
