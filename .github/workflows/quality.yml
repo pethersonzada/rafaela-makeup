@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: '26'
           cache: npm
+      - name: Generate security update candidate
+        run: npm audit fix --package-lock-only --ignore-scripts
+        continue-on-error: true
       - run: npm ci
       - run: npm audit --json > npm-audit.json
         continue-on-error: true
@@ -38,4 +41,5 @@ jobs:
           path: |
             screenshots/
             npm-audit.json
+            package-lock.json
           if-no-files-found: ignore
