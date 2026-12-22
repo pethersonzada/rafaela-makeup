@@ -10,7 +10,7 @@ export async function Portfolio() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            
+            <p className="editorial-label mb-5">02 / Meu trabalho</p>
             <h2 className="editorial-heading max-w-2xl">Beleza que se <span className="italic text-brand">sente.</span><br />Resultados que se veem.</h2>
           </div>
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="border-b border-foreground pb-2 text-xs font-semibold uppercase tracking-[.13em] transition-colors hover:text-brand">Acompanhe no Instagram ↗</a>
