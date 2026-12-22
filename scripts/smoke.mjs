@@ -1,6 +1,6 @@
-const { chromium } = require("playwright");
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs";
 (async () => {
   const browser = await chromium.launch();
   try {
