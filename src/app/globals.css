@@ -16,6 +16,6 @@
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 }
 @layer utilities {
-  .editorial-label { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); }
-  .editorial-heading { font-family: var(--font-serif); font-size: clamp(2.3rem, 4.6vw, 4.35rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+  .editorial-label { font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-accent); }
+  .editorial-heading { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1.12; letter-spacing: -.045em; }
 }
