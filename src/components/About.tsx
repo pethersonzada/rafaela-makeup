@@ -14,7 +14,7 @@ export function About() {
         <div className="absolute -bottom-5 right-0 bg-brand px-8 py-5 text-dark-foreground sm:right-[-20px]"><span className="font-serif text-xl italic">Prazer, Rafaela.</span></div>
       </div>
       <div className="pt-8">
-        <p className="editorial-label mb-6">03 / Por trás dos pincéis</p>
+        
         <h2 className="editorial-heading">{about.title}</h2>
         <div className="mt-8 max-w-xl space-y-5 text-[15px] leading-[1.95] text-muted">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
         <CtaButton href={whatsappLink("sobre")} variant="primary" className="mt-10">Vamos conversar ↗</CtaButton>
