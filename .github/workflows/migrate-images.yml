@@ -18,7 +18,7 @@ jobs:
       - name: Convert and verify
         run: |
           npm install --prefix "$RUNNER_TEMP/image-tools" --no-save --no-package-lock sharp
-          SHARP_MODULE="$RUNNER_TEMP/image-tools/node_modules/sharp/lib/index.js" node scripts/migrate-images.mjs
+          NODE_PATH="$RUNNER_TEMP/image-tools/node_modules" node scripts/migrate-images.mjs
           npm ci
           npm run lint
           npm run build

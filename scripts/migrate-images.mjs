@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-const sharp = (await import(process.env.SHARP_MODULE)).default;
+import { createRequire } from "node:module";
+const sharp = createRequire(import.meta.url)("sharp");
 import { execFileSync } from "node:child_process";
 const replacements = {
   minha_melhor_foto: "rafaela-maquiadora-profissional",
