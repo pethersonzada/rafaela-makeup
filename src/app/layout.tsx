@@ -32,6 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     url: site.url,
+    siteName: site.displayName,
+    images: [{ url: "/og-rafaela-makeup.png", width: 1200, height: 630, alt: "Rafaela Makeup & Beauty, maquiagem profissional em Bezerros, PE" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.displayName} | Maquiagem profissional`,
+    description: site.description,
+    images: ["/og-rafaela-makeup.png"],
   },
 };
 
