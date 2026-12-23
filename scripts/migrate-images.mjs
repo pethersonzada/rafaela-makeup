@@ -1,7 +1,7 @@
-const fs = require("node:fs");
-const path = require("node:path");
-const sharp = require("sharp");
-const { execFileSync } = require("node:child_process");
+import fs from "node:fs";
+import path from "node:path";
+const sharp = (await import(process.env.SHARP_MODULE)).default;
+import { execFileSync } from "node:child_process";
 const replacements = {
   minha_melhor_foto: "rafaela-maquiadora-profissional",
   casamento_civil: "maquiagem-casamento-civil",
