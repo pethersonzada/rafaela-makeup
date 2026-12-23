@@ -11,7 +11,7 @@ export const site = {
   // TROQUE: cidade/UF onde atende
   city: "Bezerros - PE",
   // TROQUE: URL final do site (usada em SEO)
-  url: "https://www.seudominio.com.br",
+  url: "https://rafaela-makeup.vercel.app",
   description:
     "Maquiagem profissional para noivas, formaturas, festas e ensaios. Agende seu horário direto pelo WhatsApp.",
 } as const;
@@ -40,8 +40,11 @@ const messages: Record<CtaContext, string> = {
   rodape: "Oi, Rafaela! Gostaria de agendar uma maquiagem.",
 };
 
-export function whatsappLink(context: CtaContext = "hero"): string {
-  const text = encodeURIComponent(messages[context]);
+export function whatsappLink(context: CtaContext = "hero", serviceTitle?: string): string {
+  const message = context === "servicos" && serviceTitle
+    ? `Oi, Rafaela! Tenho interesse no serviço de ${serviceTitle}. Pode me informar a disponibilidade e os valores?`
+    : messages[context];
+  const text = encodeURIComponent(message);
   return `https://wa.me/${site.whatsappNumber}?text=${text}`;
 }
 

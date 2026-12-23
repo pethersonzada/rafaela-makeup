@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site, whatsappLink } from "@/config/site";
+import { whatsappLink } from "@/config/site";
 import { CtaButton } from "./CtaButton";
 
 const links = [
@@ -25,12 +25,12 @@ export function Header() {
           {links.map((l) => <a key={l.href} href={l.href} className="text-[13px] font-medium text-muted transition-colors hover:text-brand">{l.label}</a>)}
         </nav>
         <div className="hidden lg:block"><CtaButton href={whatsappLink("header")} variant="primary" className="min-h-11 px-6">Agendar horário <span aria-hidden="true">↗</span></CtaButton></div>
-        <button type="button" className="flex size-11 items-center justify-center border border-line lg:hidden" aria-expanded={open} aria-controls="menu-mobile" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="flex size-11 items-center justify-center border border-line transition-colors hover:bg-surface lg:hidden" aria-expanded={open} aria-controls="menu-mobile" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen((v) => !v)}>
           <span aria-hidden="true" className="text-xl leading-none">{open ? "×" : "☰"}</span>
         </button>
       </div>
       {open && (
-        <nav id="menu-mobile" aria-label="Menu mobile" className="border-t border-line bg-background px-5 pb-6 lg:hidden">
+        <nav id="menu-mobile" aria-label="Menu mobile" className="border-t border-line bg-background px-5 pb-6 shadow-[0_16px_25px_rgba(48,37,31,.08)] lg:hidden">
           <ul>{links.map((l) => <li key={l.href}><a href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 text-sm">{l.label}</a></li>)}</ul>
           <CtaButton href={whatsappLink("header")} variant="primary" className="mt-5 w-full">Agendar pelo WhatsApp ↗</CtaButton>
         </nav>

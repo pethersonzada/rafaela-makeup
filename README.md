@@ -91,7 +91,7 @@ Abra http://localhost:3000.
 
 ```
 .
-├── public/                      Fotos e arquivos estáticos
+├── public/                      Fotos WebP e imagem Open Graph
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx           Fontes, metadados, Header, Footer, botão flutuante
@@ -121,7 +121,7 @@ Abra http://localhost:3000.
 ├── eslint.config.mjs
 ├── postcss.config.mjs
 ├── tsconfig.json
-└── PLANEJAMENTO.md              Estratégia, copy e estrutura de seções
+└── docs/PLANEJAMENTO.md              Estratégia, copy e estrutura de seções
 ```
 
 **Regra de ouro:** textos mudam em `content.ts`, dados de contato em `site.ts`, cores em `theme.css`. Você não precisa mexer nos componentes para personalizar.

@@ -20,17 +20,15 @@ export function Faq() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-          Dúvidas
-        </p>
-        <h2 className="font-serif text-3xl tracking-tight md:text-4xl">
+        
+        <h2 className="editorial-heading">
           Perguntas frequentes
         </h2>
       </div>
 
       <div className="mt-12 divide-y divide-line border-y border-line">
         {faq.map((f) => (
-          <details key={f.q} className="group py-5">
+          <details key={f.q} className="group py-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
               <span
