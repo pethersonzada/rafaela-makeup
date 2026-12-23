@@ -6,15 +6,8 @@ import { cacheLife } from "next/cache";
  * e ajuste para a sua realidade antes de publicar.
  */
 
-/**
- * Extensão dos arquivos da pasta /public. O Windows esconde a extensão por padrão:
- * se suas fotos forem .png ou .jpeg, troque aqui e pronto (vale para todas).
- */
-const EXT = "png";
-const photo = (name: string) => `/${name}.${EXT}`;
-
 export const hero = {
-  photo: photo("minha_melhor_foto"),
+  photo: "/rafaela-maquiadora-profissional.webp",
   photoAlt: "Rafaela com maquiagem e cabelo finalizados",
   eyebrow: "Maquiadora profissional",
   title: "Maquiagem que realça quem você já é.",
@@ -104,42 +97,42 @@ const gallery: GalleryItem[] = [
     id: "g1",
     title: "Casamento civil",
     category: "Noivas",
-    src: photo("casamento_civil"),
+    src: "/maquiagem-casamento-civil.webp",
     alt: "Maquiagem para casamento civil",
   },
   {
     id: "g2",
     title: "Formatura",
     category: "Formaturas",
-    src: photo("formatura"),
+    src: "/maquiagem-formatura.webp",
     alt: "Maquiagem e penteado para formatura",
   },
   {
     id: "g3",
     title: "Natural sofisticada",
     category: "Social",
-    src: photo("basica_1"),
+    src: "/maquiagem-social-natural.webp",
     alt: "Maquiagem social básica com pele natural",
   },
   {
     id: "g4",
     title: "Glow de festa",
     category: "Social",
-    src: photo("basica_2"),
+    src: "/maquiagem-social-pele-iluminada.webp",
     alt: "Maquiagem social com pele luminosa",
   },
   {
     id: "g5",
     title: "Olhar marcante",
     category: "Social",
-    src: photo("basica_3"),
+    src: "/maquiagem-social-olhar-marcante.webp",
     alt: "Maquiagem social com olhar marcante e batom vermelho",
   },
   {
     id: "g6",
     title: "Carnaval",
     category: "Festas",
-    src: photo("carnaval"),
+    src: "/maquiagem-colorida-carnaval.webp",
     alt: "Maquiagem colorida para carnaval",
   },
 ];
@@ -158,7 +151,7 @@ export const about = {
     "Se você chegou até aqui, já sabe como é: a gente quer ficar linda, mas sem perder a naturalidade. Vem comigo.",
   ],
   // Se tiver outra foto sua (de rosto, sorrindo), troque o nome aqui
-  photo: photo("minha_melhor_foto") as string | undefined,
+  photo: "/rafaela-maquiadora-profissional.webp" as string | undefined,
   photoAlt: "Rafaela, maquiadora",
 };
 
