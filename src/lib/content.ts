@@ -9,18 +9,18 @@ import { cacheLife } from "next/cache";
 export const hero = {
   photo: "/rafaela-maquiadora-profissional.webp",
   photoAlt: "Rafaela com maquiagem e cabelo finalizados",
-  eyebrow: "Maquiadora profissional",
-  title: "Maquiagem que realça quem você já é.",
+  eyebrow: "Rafaela Makeup & Beauty",
+  title: "Maquiagem profissional em Bezerros, PE",
   subtitle:
-    "Pele impecável, olhar marcante e aquela sensação de se olhar no espelho e pensar: sou eu, só que no meu melhor dia. Chame no WhatsApp e garanta seu horário.",
-  primaryCta: "Quero agendar meu horário",
+    "Maquiagem para noivas, formaturas, festas e outras ocasiões. Conheça meus trabalhos e consulte valores e horários pelo WhatsApp.",
+  primaryCta: "Consultar disponibilidade",
   secondaryCta: "Ver meus trabalhos",
-  note: "Resposta direta pelo WhatsApp, sem formulário e sem enrolação.",
+  note: "Informe a data e o tipo de evento para consultar seu orçamento.",
 };
 
 export const trustItems = [
-  "Horário marcado, sem correria",
-  "Teste de maquiagem para noivas",
+  "Consulta de horários",
+  "Maquiagem para diferentes ocasiões",
   "Atendimento direto pelo WhatsApp",
   "Look pensado para o seu tom de pele",
 ];
@@ -44,7 +44,7 @@ const services: Service[] = [
     id: "noivas",
     title: "Noivas",
     description:
-      "Um look elegante, que dura a cerimônia inteira e continua lindo nas fotos. Inclui conversa prévia para alinhar o estilo.",
+      "Maquiagem para o casamento, com estilo e acabamento alinhados à ocasião.",
     cta: "Quero falar sobre meu casamento",
   },
   {
@@ -166,7 +166,7 @@ export const steps = [
   },
   {
     title: "Horário reservado",
-    text: "Combinamos os detalhes e deixo sua data garantida na agenda.",
+    text: "Confirme a disponibilidade e as condições de reserva pelo WhatsApp.",
   },
   {
     title: "Dia de brilhar",
@@ -207,7 +207,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: "Você faz teste de maquiagem para noivas?",
-    a: "Sim, recomendo bastante. O teste evita surpresas e alinha o look antes do grande dia. Combine pelo WhatsApp.",
+    a: "Consulte a disponibilidade, os valores e as condições do teste pelo WhatsApp.",
   },
   {
     q: "A maquiagem dura o dia inteiro?",
@@ -219,7 +219,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: "Tenho pele sensível ou alergia. Tudo bem?",
-    a: "Me avise na conversa. Assim eu escolho os produtos com cuidado e a gente evita qualquer desconforto.",
+    a: "Informe suas alergias e sensibilidades antes de agendar, para conversarmos sobre os produtos utilizados. Não é possível garantir ausência de reações.",
   },
   {
     q: "Quais são as formas de pagamento?",
@@ -229,6 +229,6 @@ export const faq: FaqItem[] = [
 
 export const finalCta = {
   title: "Seu próximo look começa numa mensagem.",
-  text: "A agenda preenche rápido, principalmente em datas de evento. Chame agora, conte sua ideia e eu cuido do resto.",
-  button: "Garantir meu horário no WhatsApp",
+  text: "Conte a data e o tipo de evento para consultar horários e valores.",
+  button: "Consultar disponibilidade pelo WhatsApp",
 };

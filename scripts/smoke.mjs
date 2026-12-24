@@ -9,6 +9,10 @@ import fs from "node:fs";
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       await page.goto("http://localhost:3000", { waitUntil: "networkidle" });
       assert.equal(await page.locator("h1").count(), 1);
+      assert.equal(await page.locator("h1").innerText(), "Maquiagem profissional em Bezerros, PE");
+      const primary = page.locator("#inicio").getByRole("link", { name: /Consultar disponibilidade/ });
+      assert.ok(new URL(await primary.getAttribute("href")).searchParams.get("text").includes("valores e disponibilidade"));
+      assert.ok(await page.evaluate(() => Boolean(document.querySelector("#portfolio").compareDocumentPosition(document.querySelector("#servicos")) & Node.DOCUMENT_POSITION_FOLLOWING)));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Horizontal overflow at " + width);
       if (width < 1024) {
         const menu = page.getByRole("button", { name: "Abrir menu" });

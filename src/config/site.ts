@@ -29,13 +29,13 @@ export type CtaContext =
 
 /** Mensagem pré-preenchida por contexto: ajuda a saber de onde o lead veio. */
 const messages: Record<CtaContext, string> = {
-  hero: "Oi, Rafaela! Vi seu site e quero agendar uma maquiagem. Pode me passar os horários disponíveis?",
+  hero: "Oi, Rafaela! Vi seu site e gostaria de consultar valores e disponibilidade para uma maquiagem.",
   header: "Oi, Rafaela! Quero agendar um horário para maquiagem.",
   servicos: "Oi, Rafaela! Tenho interesse em um dos seus serviços. Pode me ajudar a escolher?",
   portfolio: "Oi, Rafaela! Vi seu portfólio e quero um look parecido. Como funciona?",
   sobre: "Oi, Rafaela! Queria conversar sobre uma maquiagem.",
   faq: "Oi, Rafaela! Ainda tenho uma dúvida sobre o atendimento.",
-  final: "Oi, Rafaela! Quero garantir meu horário. Qual a data mais próxima disponível?",
+  final: "Oi, Rafaela! Gostaria de consultar valores e disponibilidade para meu evento.",
   flutuante: "Oi, Rafaela! Quero agendar uma maquiagem.",
   rodape: "Oi, Rafaela! Gostaria de agendar uma maquiagem.",
 };

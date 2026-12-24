@@ -12,9 +12,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustBar />
-      <Services />
       <Portfolio />
+      <Services />
+      <TrustBar />
       <About />
       <Process />
       <Testimonials />

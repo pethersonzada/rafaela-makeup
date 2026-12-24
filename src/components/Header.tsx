@@ -5,8 +5,8 @@ import { whatsappLink } from "@/config/site";
 import { CtaButton } from "./CtaButton";
 
 const links = [
-  { href: "#servicos", label: "Serviços" },
   { href: "#portfolio", label: "Portfólio" },
+  { href: "#servicos", label: "Serviços" },
   { href: "#sobre", label: "Sobre mim" },
   { href: "#como-funciona", label: "Como funciona" },
   { href: "#faq", label: "Dúvidas" },
@@ -16,7 +16,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-line/75 bg-background/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
+      <div className="mx-auto flex h-[68px] lg:h-[82px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
         <a href="#inicio" className="group flex flex-col leading-none" aria-label="Rafaela Makeup & Beauty, início">
           <span className="font-serif text-[1.65rem] italic tracking-[-.055em] text-foreground group-hover:text-brand">Rafaela<span className="not-italic text-accent">.</span></span>
           <span className="mt-1 text-[8px] font-semibold uppercase tracking-[.32em] text-muted">makeup & beauty</span>
@@ -24,7 +24,7 @@ export function Header() {
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {links.map((l) => <a key={l.href} href={l.href} className="text-[13px] font-medium text-muted transition-colors hover:text-brand">{l.label}</a>)}
         </nav>
-        <div className="hidden lg:block"><CtaButton href={whatsappLink("header")} variant="primary" className="min-h-11 px-6">Agendar horário <span aria-hidden="true">↗</span></CtaButton></div>
+        <div className="hidden lg:block"><CtaButton href={whatsappLink("header")} variant="primary" className="min-h-11 px-6">Consultar disponibilidade <span aria-hidden="true">↗</span></CtaButton></div>
         <button type="button" className="flex size-11 items-center justify-center border border-line transition-colors hover:bg-surface lg:hidden" aria-expanded={open} aria-controls="menu-mobile" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen((v) => !v)}>
           <span aria-hidden="true" className="text-xl leading-none">{open ? "×" : "☰"}</span>
         </button>
