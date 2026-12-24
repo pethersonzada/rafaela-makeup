@@ -51,3 +51,15 @@ export function whatsappLink(context: CtaContext = "hero", referenceTitle?: stri
 }
 
 export const instagramUrl = `https://instagram.com/${site.instagram}`;
+
+/** Gera uma mensagem sem armazenar ou transmitir dados antes do clique. */
+export function quoteLink({ occasion, date, reference }: { occasion: string; date: string; reference: string }): string {
+  const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.split("-").reverse().join("/") : "";
+  const lines = [
+    "Oi, Rafaela! Gostaria de consultar valores e disponibilidade para uma maquiagem.",
+    occasion.trim() && "Ocasião: " + occasion.trim(),
+    formattedDate && "Data: " + formattedDate,
+    reference.trim() && "Referência: " + reference.trim(),
+  ].filter(Boolean);
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+}

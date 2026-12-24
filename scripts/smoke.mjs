@@ -17,6 +17,10 @@ import fs from "node:fs";
       if (width < 1024) {
         const menu = page.getByRole("button", { name: "Abrir menu" });
         await menu.click();
+        await page.keyboard.press("Escape");
+        assert.equal(await menu.getAttribute("aria-expanded"), "false");
+        assert.ok(await menu.evaluate(el => el === document.activeElement));
+        await menu.click();
         await page.getByRole("navigation", { name: "Menu mobile" }).getByText("Serviços").click();
         assert.equal(await menu.getAttribute("aria-expanded"), "false");
       }
@@ -52,6 +56,14 @@ import fs from "node:fs";
       await dialog.waitFor({ state: "hidden" });
       await filter.getByRole("button", { name: "Todas", exact: true }).click();
       assert.equal(await gallery.getByRole("button").count(), 6);
+      const quote = page.locator("#orcamento");
+      const quoteButton = quote.getByRole("link", { name: "Abrir orçamento no WhatsApp" });
+      assert.ok(new URL(await quoteButton.getAttribute("href")).searchParams.get("text").includes("disponibilidade"));
+      await quote.getByLabel("Ocasião").selectOption("Noivas");
+      await quote.getByLabel("Data do evento").fill("2027-06-15");
+      await quote.getByLabel("Estilo ou referência").fill("Pele natural & olhos marcantes");
+      const message = new URL(await quoteButton.getAttribute("href")).searchParams.get("text");
+      assert.ok(message.includes("Noivas") && message.includes("15/06/2027") && message.includes("Pele natural & olhos marcantes"));
       const faq = page.locator("#faq details").first();
       await faq.locator("summary").click();
       assert.ok(await faq.evaluate(el => el.open));
