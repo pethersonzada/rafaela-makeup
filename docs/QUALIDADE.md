@@ -1,0 +1,25 @@
+# Qualidade e critérios de aceitação
+
+## Comandos atuais
+```bash
+npm ci
+npm run lint
+npm run build
+npm run typecheck
+```
+A workflow `.github/workflows/quality.yml` executa auditoria npm, lint, build, typecheck e smoke tests com Playwright, além de enviar screenshots como artefatos. O workflow inspecionado possui `permissions: contents: read` e **não contém `git commit` nem `git push`**. Testes automatizados são permitidos; commits automatizados, proibidos.
+
+## Checklist por mudança
+- [ ] Testar 360, 390, 768 e 1440px (CI); acrescentar 375 e 1024px na revisão manual; sem overflow ou elementos cobertos pelo botão flutuante.
+- [ ] Navegação por Tab, Shift+Tab, Enter, Space e Escape; foco visível e ordem coerente.
+- [ ] Contraste WCAG AA medido; zoom 200%; títulos e labels legíveis.
+- [ ] `prefers-reduced-motion` respeitado; sem animação obrigatória para entender conteúdo.
+- [ ] Fotos carregam, alt apropriado, dimensões estáveis e sem conteúdo não autorizado.
+- [ ] WhatsApp abre com número e mensagem esperados em celular/desktop; Instagram aponta para perfil confirmado.
+- [ ] Página inicial 200, robots 200, sitemap 200, rota inexistente 404; metadados Open Graph corretos.
+- [ ] Verificar LCP, INP e CLS com ferramentas adequadas; metas de referência: LCP ≤2,5s, INP ≤200ms, CLS ≤0,1 no p75 quando houver amostra real.
+- [ ] Nenhuma promessa comercial sem aprovação.
+- [ ] Nenhum bot gera commit.
+
+## Critério de pronto
+Issue vinculada, mudança revisada, testes reproduzíveis, conteúdo aprovado, captura mobile/desktop, impacto de performance medido, plano de rollback e publicação autorizada.

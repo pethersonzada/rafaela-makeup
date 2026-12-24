@@ -1,5 +1,7 @@
 # Planejamento: rafaela.makeupbeauty
 
+> Registro histórico do planejamento inicial. As propostas atuais estão no [índice de documentação](README.md); os tokens vigentes estão em `src/styles/theme.css`. Textos e promessas abaixo não constituem políticas comerciais confirmadas.
+
 Objetivo da página: gerar leads via WhatsApp e agendar atendimentos.
 Tom de voz: profissional, jovem e sofisticado. Frases curtas, calor humano, zero jargão.
 
