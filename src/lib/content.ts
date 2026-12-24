@@ -87,7 +87,7 @@ export type GalleryItem = {
   id: string;
   title: string;
   category: string;
-  /** Caminho em /public. Ex.: "/portfolio/noiva-01.jpg". Sem src, aparece um bloco de placeholder. */
+  /** Caminho em /public. Ex.: "/portfolio/noiva-01.jpg". Sem src, não entra na galeria publicada. */
   src?: string;
   alt: string;
 };

@@ -21,5 +21,8 @@ A workflow `.github/workflows/quality.yml` executa auditoria npm, lint, build, t
 - [ ] Nenhuma promessa comercial sem aprovação.
 - [ ] Nenhum bot gera commit.
 
+## Regressão da galeria (#6)
+O smoke test cobre filtro Todas, Social e Noivas, abertura por teclado, foco inicial, navegação por setas e botões, mensagem de WhatsApp com o título da foto, fechamento por Escape e botão, retorno de foco e ausência de navegação para categorias com uma única foto. Captura o diálogo nas quatro larguras do CI. Validar manualmente leitor de tela, zoom, toque real e desempenho antes da publicação.
+
 ## Critério de pronto
 Issue vinculada, mudança revisada, testes reproduzíveis, conteúdo aprovado, captura mobile/desktop, impacto de performance medido, plano de rollback e publicação autorizada.

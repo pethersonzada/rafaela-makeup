@@ -25,7 +25,7 @@ Cores devem passar por medição de contraste com combinações reais, incluindo
 
 ## Componentes e estados
 - Botão primário: “Consultar disponibilidade”; secundário: “Ver trabalhos”. Estado hover, foco visível, ativo e desabilitado quando aplicável.
-- Galeria: filtros por ocasião, foto ampliável, legenda, Escape para fechar, foco restaurado ao disparador, setas de navegação acessíveis.
+- Galeria (implementada na issue #6, homologação pendente): filtros por ocasião, foto ampliável, legenda, Escape para fechar, foco restaurado ao disparador, setas de navegação acessíveis.
 - Menu mobile: foco visível, `aria-expanded`, fechamento por Escape e ao navegar; verificar comportamento de foco.
 - Formulário opcional de pré-orçamento: serviço, data e local; todos os campos opcionais exceto quando necessários para montar a mensagem; link WhatsApp sempre disponível.
 - Feedback: transições curtas e funcionais, sem animações automáticas contínuas; respeitar `prefers-reduced-motion`.
@@ -33,4 +33,4 @@ Cores devem passar por medição de contraste com combinações reais, incluindo
 ## Critérios anti-AI-slop
 Sem depoimentos inventados, números fictícios, fotos sintéticas apresentadas como clientes, ícones decorativos repetidos, carrossel automático, gradientes sem função, glassmorphism ou slogans vagos. Revisão humana da copy antes da publicação.
 
-**Status:** tokens acima observados; escalas, componentes interativos e regras são propostas para implementação (issues #3, #6, #7).
+**Status:** tokens acima observados; a galeria recebeu filtros e ampliação; as demais escalas, componentes interativos e regras são propostas para implementação (issues #3, #6, #7).

@@ -40,10 +40,12 @@ const messages: Record<CtaContext, string> = {
   rodape: "Oi, Rafaela! Gostaria de agendar uma maquiagem.",
 };
 
-export function whatsappLink(context: CtaContext = "hero", serviceTitle?: string): string {
-  const message = context === "servicos" && serviceTitle
-    ? `Oi, Rafaela! Tenho interesse no serviço de ${serviceTitle}. Pode me informar a disponibilidade e os valores?`
-    : messages[context];
+export function whatsappLink(context: CtaContext = "hero", referenceTitle?: string): string {
+  const message = context === "servicos" && referenceTitle
+    ? `Oi, Rafaela! Tenho interesse no serviço de ${referenceTitle}. Pode me informar a disponibilidade e os valores?`
+    : context === "portfolio" && referenceTitle
+      ? `Oi, Rafaela! Vi a maquiagem "${referenceTitle}" no seu portfólio. Pode me informar a disponibilidade e os valores para um look parecido?`
+      : messages[context];
   const text = encodeURIComponent(message);
   return `https://wa.me/${site.whatsappNumber}?text=${text}`;
 }

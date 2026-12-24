@@ -1,7 +1,7 @@
 # UX e conversão
 
 ## Problema
-A página atual acumula nove seções, seis serviços, nove FAQs e CTAs repetidos. A galeria não permite ampliar fotos nem escolher um estilo. Isso aumenta a leitura e dificulta a decisão no celular. Hipótese a validar com testes, não conclusão quantitativa.
+A página atual acumula nove seções, seis serviços, nove FAQs e CTAs repetidos. A galeria inicialmente não permitia ampliar fotos nem escolher uma ocasião. A implementação da issue #6 adiciona filtros, ampliação e CTA contextual; a hipótese de melhora ainda precisa de teste com visitantes. Isso aumenta a leitura e dificulta a decisão no celular. Hipótese a validar com testes, não conclusão quantitativa.
 
 ## Jornada-alvo
 1. Chegada por busca ou compartilhamento: identificar “maquiagem profissional em Bezerros, PE”, ver foto real e CTA em até uma dobra.

@@ -22,3 +22,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* O diálogo modal impede interação e rolagem acidental da página ao fundo. */
+html:has(.portfolio-dialog[open]) { overflow: hidden; }
