@@ -10,7 +10,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,18 +26,25 @@ jobs:
       - run: npm run typecheck
       - name: Browser smoke tests
         run: |
-          npm install --prefix "$RUNNER_TEMP/browser" --no-package-lock playwright
+          npm install --prefix "$RUNNER_TEMP/browser" --no-package-lock playwright @axe-core/playwright lighthouse
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
           npm run start -- --port 3000 > /tmp/rafaela-server.log 2>&1 &
           for i in {1..30}; do curl -fsS http://localhost:3000 >/dev/null && break; sleep 1; done
           cp scripts/smoke.mjs "$RUNNER_TEMP/browser/smoke.mjs"
           node "$RUNNER_TEMP/browser/smoke.mjs"
+          cp scripts/accessibility.mjs "$RUNNER_TEMP/browser/accessibility.mjs"
+          node "$RUNNER_TEMP/browser/accessibility.mjs"
+      - name: Lighthouse mobile report
+        run: |
+          mkdir -p reports
+          CHROME_PATH=$(node -e 'console.log(require(process.env.RUNNER_TEMP + "/browser/node_modules/playwright").chromium.executablePath())') "$RUNNER_TEMP/browser/node_modules/.bin/lighthouse" http://localhost:3000 --chrome-flags="--headless --no-sandbox" --output=json --output-path=reports/lighthouse-mobile.json --quiet
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: responsive-screenshots
           path: |
             screenshots/
+            reports/
             npm-audit.json
             package-lock.json
           if-no-files-found: ignore

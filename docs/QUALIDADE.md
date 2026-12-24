@@ -26,3 +26,6 @@ O smoke test cobre filtro Todas, Social e Noivas, abertura por teclado, foco ini
 
 ## Critério de pronto
 Issue vinculada, mudança revisada, testes reproduzíveis, conteúdo aprovado, captura mobile/desktop, impacto de performance medido, plano de rollback e publicação autorizada.
+
+## Auditorias automatizadas (#9 e #13)
+O CI gera relatórios axe-core WCAG 2.0/2.1 A/AA em 360 e 1440px, incluindo menu mobile aberto e diálogo do portfólio, e um relatório Lighthouse mobile em ambiente local de produção. Os JSON ficam nos artefatos do workflow. Nesta primeira etapa, violações axe e pontuações Lighthouse são diagnósticas: não há limiar de pontuação nem aprovação automática de conformidade. Registrar a baseline, corrigir violações e só então definir gates de regressão. Falhas de execução continuam falhando o CI. Lighthouse de laboratório não substitui Core Web Vitals de campo nem testes manuais com leitor de tela. O workflow permanece somente leitura, sem commits ou push.
