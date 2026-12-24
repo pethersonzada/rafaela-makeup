@@ -21,13 +21,13 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.displayName} | Maquiagem profissional`,
+    default: `${site.displayName} | Maquiagem em Bezerros, PE`,
     template: `%s | ${site.displayName}`,
   },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.displayName} | Maquiagem profissional`,
+    title: `${site.displayName} | Maquiagem em Bezerros, PE`,
     description: site.description,
     type: "website",
     locale: "pt_BR",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.displayName} | Maquiagem profissional`,
+    title: `${site.displayName} | Maquiagem em Bezerros, PE`,
     description: site.description,
     images: ["/og-rafaela-makeup.png"],
   },
@@ -53,8 +53,9 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${inter.variable} ${playfair.variable}`}>
       <body>
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-background focus:p-4">Ir para o conteúdo</a>
         <Header />
-        <main>{children}</main>
+        <main id="conteudo" tabIndex={-1}>{children}</main>
         <Footer />
         <WhatsAppFloat />
       </body>

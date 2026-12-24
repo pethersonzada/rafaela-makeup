@@ -37,7 +37,7 @@ const services: Service[] = [
     id: "social",
     title: "Maquiagem social",
     description:
-      "Para jantares, aniversários, eventos e aquele dia em que você quer chegar chegando.",
+      "Para jantares, aniversários e outros eventos sociais.",
     cta: "Quero esse look",
   },
   {
@@ -162,7 +162,7 @@ export const steps = [
   },
   {
     title: "A gente alinha o look",
-    text: "Eu te oriento sobre estilo, tom de pele e horário, sem compromisso.",
+    text: "Conversamos sobre estilo, referências e horário.",
   },
   {
     title: "Horário reservado",
@@ -190,40 +190,24 @@ export type FaqItem = { q: string; a: string };
 
 export const faq: FaqItem[] = [
   {
-    q: "Como faço para agendar?",
-    a: "É só clicar em qualquer botão de WhatsApp do site. Me conte a data e o tipo de evento e eu respondo com os horários disponíveis.",
+    q: "Como consultar valores e reservar uma data?",
+    a: "Informe a ocasião e a data pelo WhatsApp. Valores, disponibilidade, pagamento e condições de reserva são combinados diretamente na conversa.",
   },
   {
-    q: "Com quanta antecedência devo marcar?",
-    a: "Quanto antes, melhor, principalmente para noivas e datas de alta procura como formaturas e fim de ano. Para eventos próximos, chame e eu confirmo se ainda há agenda.",
+    q: "Quanto tempo dura o atendimento e a maquiagem?",
+    a: "O tempo de atendimento depende do serviço. A duração da maquiagem varia conforme a pele, os produtos e as condições do evento. Consulte uma estimativa antes de reservar.",
   },
   {
-    q: "Preciso pagar sinal para reservar o horário?",
-    a: "Para garantir sua data, a reserva do horário é combinada pelo WhatsApp. Eu explico direitinho como funciona na conversa.",
-  },
-  {
-    q: "Quanto tempo dura o atendimento?",
-    a: "Depende do tipo de maquiagem. Uma maquiagem social costuma ser mais rápida e a de noiva leva mais tempo. Eu te passo uma estimativa no agendamento.",
-  },
-  {
-    q: "Você faz teste de maquiagem para noivas?",
+    q: "É possível fazer um teste de maquiagem para noivas?",
     a: "Consulte a disponibilidade, os valores e as condições do teste pelo WhatsApp.",
   },
   {
-    q: "A maquiagem dura o dia inteiro?",
-    a: "Trabalho com preparação de pele e produtos de longa duração para o look aguentar o evento. Eu também te passo dicas de retoque.",
-  },
-  {
     q: "Posso levar uma foto de referência?",
-    a: "Pode e deve! Referências ajudam muito. Eu adapto ao seu rosto, ao seu tom de pele e à ocasião.",
+    a: "Sim. Envie uma referência pelo WhatsApp para conversarmos sobre o estilo e a ocasião.",
   },
   {
-    q: "Tenho pele sensível ou alergia. Tudo bem?",
+    q: "Tenho pele sensível ou alergia. Como proceder?",
     a: "Informe suas alergias e sensibilidades antes de agendar, para conversarmos sobre os produtos utilizados. Não é possível garantir ausência de reações.",
-  },
-  {
-    q: "Quais são as formas de pagamento?",
-    a: "Combino as formas de pagamento disponíveis direto no WhatsApp, na hora do agendamento.",
   },
 ];
 

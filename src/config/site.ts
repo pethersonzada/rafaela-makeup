@@ -13,7 +13,7 @@ export const site = {
   // TROQUE: URL final do site (usada em SEO)
   url: "https://rafaela-makeup.vercel.app",
   description:
-    "Maquiagem profissional para noivas, formaturas, festas e ensaios. Agende seu horário direto pelo WhatsApp.",
+    "Maquiagem profissional em Bezerros, Pernambuco, para noivas, formaturas, festas e ensaios. Veja o portfólio e consulte valores e horários pelo WhatsApp.",
 } as const;
 
 export type CtaContext =

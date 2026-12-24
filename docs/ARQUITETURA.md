@@ -2,7 +2,7 @@
 
 ## Estado observado
 - Next.js 16 com App Router, React 19, TypeScript, Tailwind CSS 4.
-- `src/app/page.tsx`: compõe Hero, TrustBar, Services, Portfolio, About, Process, Testimonials, Faq e FinalCta.
+- `src/app/page.tsx`: compõe Hero, Portfolio, Services, TrustBar, About, Process, Testimonials, Faq e FinalCta.
 - `src/app/layout.tsx`: metadados, fontes Inter/Playfair Display, Header, Footer, WhatsAppFloat.
 - `src/lib/content.ts`: textos, serviços, galeria, FAQs, depoimentos; `getServices()` e `getGallery()` usam cache `days`.
 - `src/config/site.ts`: nome, localidade, WhatsApp, Instagram, URLs e mensagens por contexto.
@@ -13,7 +13,7 @@
 - Deploy Vercel; produção em https://rafaela-makeup.vercel.app.
 
 ## Fluxo
-Visitante → página estática/renderizada → escolhe serviço ou foto → `whatsappLink(context, referenceTitle?)` → `https://wa.me/` com texto pré-preenchido → conversa fora do site. **Não existe agendamento confirmado, CRM, formulário ou backend de leads no código inspecionado.**
+Visitante → página estática/renderizada → escolhe serviço ou foto → `whatsappLink(context, referenceTitle?)` → `https://wa.me/` com texto pré-preenchido → conversa fora do site. O componente cliente `QuoteForm.tsx`, dentro de Services, usa `quoteLink()` para montar uma mensagem com ocasião, data e referência opcionais. Os dados ficam no estado React, sem persistência ou envio ao servidor. **Não existe agendamento confirmado, CRM ou backend de leads.**
 
 ## Restrições
 Não criar backend, contas, pagamentos ou calendário sem necessidade comercial comprovada. Não registrar nome, telefone, data ou mensagem em analytics. Novas fotos exigem autoria/permissão verificadas. Separar estado atual de propostas em toda documentação.
