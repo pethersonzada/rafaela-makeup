@@ -6,7 +6,6 @@ import { CtaButton } from "./CtaButton";
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden bg-background">
-      <div className="pointer-events-none absolute -left-32 top-0 h-[36rem] w-[36rem] rounded-full bg-surface/70 blur-[110px]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-12 pt-8 sm:px-8 md:min-h-[690px] md:grid-cols-[.92fr_1.08fr] md:gap-12 md:py-16 lg:gap-16">
         <div className="relative z-10 order-1 md:py-12">
           <p className="editorial-label mb-4 flex items-center gap-4"><span className="h-px w-9 bg-accent" /> {hero.eyebrow}</p>
@@ -21,10 +20,8 @@ export function Hero() {
           <p className="mt-4 text-sm text-muted">{hero.note}</p>
         </div>
         <div className="relative order-2 mx-auto w-full max-w-[600px] md:translate-y-10">
-          <div className="absolute -inset-4 translate-x-3 translate-y-3 rounded-t-[13rem] rounded-b-[.5rem] border border-accent/45 sm:-inset-5" aria-hidden="true" />
-          <div className="relative aspect-[5/5.3] overflow-hidden rounded-t-[12rem] rounded-b-[.5rem] bg-surface sm:aspect-[4/5]">
+          <div className="relative aspect-[5/5.3] overflow-hidden  bg-surface sm:aspect-[4/5]">
             <Image src={hero.photo} alt={hero.photoAlt} fill priority sizes="(min-width: 768px) 45vw, 95vw" className="object-cover object-top" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/20 via-transparent to-transparent" />
           </div>
         </div>
       </div>
