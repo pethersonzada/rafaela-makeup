@@ -13,6 +13,7 @@ try {
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       fs.writeFileSync(`reports/axe-${width}-${state}.json`, JSON.stringify(result, null, 2));
       console.log(width, state, JSON.stringify(result.violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(n => n.target) }))));
+      if (result.violations.some(v => v.impact === "critical" || v.impact === "serious")) throw new Error(`Violações graves de acessibilidade em ${width}px, estado ${state}`);
     }
     await audit("home");
     if (width === 360) {
@@ -20,7 +21,7 @@ try {
       await audit("menu");
       await page.keyboard.press("Escape");
     }
-    await page.getByRole("button", { name: "Ampliar foto: Natural sofisticada" }).click();
+    await page.getByRole("button", { name: "Natural sofisticada Social - ampliar foto" }).click();
     await page.getByRole("dialog").waitFor();
     await audit("portfolio");
     await context.close();

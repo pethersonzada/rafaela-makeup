@@ -71,7 +71,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
           <li key={item.id} className="min-w-0">
             <button
               type="button"
-              aria-label={`Ampliar foto: ${item.title}`}
+              aria-label={`${item.title} ${item.category} - ampliar foto`}
               aria-haspopup="dialog"
               onClick={(event) => openPhoto(item.id, event.currentTarget)}
               className="group block w-full cursor-zoom-in text-left focus-visible:outline-offset-4"
