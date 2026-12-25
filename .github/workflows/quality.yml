@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p reports
           CHROME_PATH=$(node -e 'console.log(require(process.env.RUNNER_TEMP + "/browser/node_modules/playwright").chromium.executablePath())') "$RUNNER_TEMP/browser/node_modules/.bin/lighthouse" http://localhost:3000 --chrome-flags="--headless --no-sandbox" --output=json --output-path=reports/lighthouse-mobile.json --quiet
+          node scripts/lighthouse-summary.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
