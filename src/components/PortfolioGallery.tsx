@@ -71,18 +71,18 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
           <li key={item.id} className="min-w-0">
             <button
               type="button"
-              aria-label={`${item.title} ${item.category} - ampliar foto`}
               aria-haspopup="dialog"
               onClick={(event) => openPhoto(item.id, event.currentTarget)}
               className="group block w-full cursor-zoom-in text-left focus-visible:outline-offset-4"
             >
               <span className="relative block aspect-[3/4] overflow-hidden bg-background">
-                <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
+                <Image src={item.src} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
                 <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-sm bg-background text-xl text-foreground">+</span>
               </span>
               <span className="mt-2 flex flex-col gap-1">
                 <span className="text-base font-semibold leading-snug text-foreground group-hover:text-brand">{item.title}</span>
                 <span className="text-sm text-muted">{item.category}</span>
+                <span className="sr-only">Ampliar foto</span>
               </span>
             </button>
           </li>

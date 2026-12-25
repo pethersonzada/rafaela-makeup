@@ -21,7 +21,7 @@ try {
       await audit("menu");
       await page.keyboard.press("Escape");
     }
-    await page.getByRole("button", { name: "Natural sofisticada Social - ampliar foto" }).click();
+    await page.getByRole("button", { name: "Natural sofisticada Social Ampliar foto" }).click();
     await page.getByRole("dialog").waitFor();
     await audit("portfolio");
     await context.close();
