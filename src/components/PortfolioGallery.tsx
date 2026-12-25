@@ -66,9 +66,9 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
       <p role="status" className="mt-4 text-sm text-muted">
         {visible.length === 1 ? "1 trabalho" : `${visible.length} trabalhos`}
       </p>
-      <ul aria-label="Trabalhos de maquiagem" className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8">
+      <ul aria-label="Trabalhos de maquiagem" className="mt-6 grid grid-cols-2 items-start gap-x-3 gap-y-8 md:grid-cols-12 md:gap-x-5 md:gap-y-12">
         {visible.map((item) => (
-          <li key={item.id} className="min-w-0">
+          <li key={item.id} className="min-w-0 md:col-span-4 md:[&:nth-child(6n+1)]:col-span-7 md:[&:nth-child(6n+2)]:col-span-5 md:[&:nth-child(6n+4)]:col-span-5 md:[&:nth-child(6n+5)]:col-span-7">
             <button
               type="button"
               aria-haspopup="dialog"

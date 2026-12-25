@@ -13,10 +13,10 @@ export async function Services() {
         </div>
         <p className="max-w-sm pb-2 text-sm leading-8 text-muted md:justify-self-end">Escolha o serviço ou consulte um orçamento personalizado abaixo.</p>
       </div>
-      <ul className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-14 grid gap-x-10 border-t border-line md:grid-cols-2">
         {services.map((s) => (
-          <li key={s.id} className="group flex min-h-[210px] flex-col bg-background p-8 transition-colors duration-300 hover:bg-surface/75 sm:p-10">
-            <h3 className="font-serif text-[1.65rem] leading-tight tracking-tight">{s.title}</h3>
+          <li key={s.id} className="group flex min-h-[200px] flex-col border-b border-line py-9 transition-colors duration-300 hover:bg-surface/40 sm:px-5">
+            <h3 className="font-sans text-[1.5rem] font-semibold leading-tight tracking-[-.045em]">{s.title}</h3>
             <p className="mt-4 flex-1 text-sm leading-7 text-muted">{s.description}</p>
             <a href={whatsappLink("servicos", s.title)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex self-start items-center gap-3 border-b border-brand pb-2 text-sm font-semibold text-brand transition-all group-hover:gap-5">
               {s.cta} <span aria-hidden="true">↗</span>

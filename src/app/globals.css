@@ -17,7 +17,7 @@
 }
 @layer utilities {
   .editorial-label { font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-brand); }
-  .editorial-heading { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1.12; letter-spacing: -.045em; }
+  .editorial-heading { font-family: var(--font-sans); font-weight: 650; font-size: clamp(2.15rem, 4.4vw, 4.25rem); line-height: 1.07; letter-spacing: -.065em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
