@@ -10,8 +10,8 @@ export function QuoteForm({ services }: { services: string[] }) {
   const [reference, setReference] = useState("");
   const field = "mt-2 block min-h-12 w-full min-w-0 rounded-[3px] border border-line bg-background px-3 py-3 text-base text-foreground";
   return (
-    <section id="orcamento" aria-labelledby="quote-title" className="mt-12 scroll-mt-28 border border-line bg-surface p-5 sm:p-8">
-      <h3 id="quote-title" className="font-serif text-3xl">Consulte seu orçamento</h3>
+    <section id="orcamento" aria-labelledby="quote-title" className="mt-16 scroll-mt-28 border-t-2 border-brand bg-surface p-5 sm:p-10">
+      <h3 id="quote-title" className="font-sans text-3xl font-semibold tracking-[-.055em]">Consulte seu orçamento</h3>
       <p className="mt-3 text-sm leading-6 text-muted">Preencha o que já souber. Todos os campos são opcionais.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-medium">Ocasião

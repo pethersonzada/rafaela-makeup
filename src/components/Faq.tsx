@@ -14,21 +14,21 @@ export function Faq() {
   };
 
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-5 py-20 md:py-28">
+    <section id="faq" className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 md:grid-cols-[.7fr_1.3fr] md:gap-20 md:py-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="text-center">
+      <div className="md:sticky md:top-32 md:self-start">
         
         <h2 className="editorial-heading">
           Perguntas frequentes
         </h2>
       </div>
 
-      <div className="mt-12 divide-y divide-line border-y border-line">
+      <div className="divide-y divide-line border-y border-line">
         {faq.map((f) => (
-          <details key={f.q} className="group py-6">
+          <details key={f.q} className="group py-7">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
               <span
@@ -43,7 +43,7 @@ export function Faq() {
         ))}
       </div>
 
-      <div className="mt-10 text-center">
+      <div className="md:col-start-2">
         <p className="mb-4 text-muted">Ainda ficou com alguma dúvida?</p>
         <CtaButton href={whatsappLink("faq")} variant="whatsapp">
           Tirar dúvida no WhatsApp
