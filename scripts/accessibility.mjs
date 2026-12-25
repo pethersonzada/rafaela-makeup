@@ -6,7 +6,8 @@ const browser = await chromium.launch();
 try {
   fs.mkdirSync("reports", { recursive: true });
   for (const width of [360, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const context = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await context.newPage();
     await page.goto("http://localhost:3000", { waitUntil: "networkidle" });
     async function audit(state) {
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -22,7 +23,7 @@ try {
     await page.getByRole("button", { name: "Ampliar foto: Natural sofisticada" }).click();
     await page.getByRole("dialog").waitFor();
     await audit("portfolio");
-    await page.close();
+    await context.close();
   }
 } finally {
   await browser.close();
