@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   alternates: { canonical: "/" },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], shortcut: "/icon.svg" },
   openGraph: {
     title: `${site.displayName} | Maquiagem em Bezerros, PE`,
     description: site.description,
