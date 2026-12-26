@@ -174,9 +174,8 @@ export async function getGallery(): Promise<GalleryItem[]> {
 export const about = {
   title: "Oi, eu sou a Rafaela.",
   paragraphs: [
-    "Maquiagem, para mim, não é máscara. É ferramenta para você se sentir bem na sua própria pele, com a intenção certa para cada ocasião.",
-    "Antes de pegar no pincel, eu escuto: o evento, o vestido, o seu estilo e o que você NÃO quer. É assim que o resultado fica com a sua cara, só que mais bonito.",
-    "Se você chegou até aqui, já sabe como é: a gente quer ficar linda, mas sem perder a naturalidade. Vem comigo.",
+    "Gosto de criar maquiagens que valorizam a beleza de cada pessoa e combinam com a ocasião.",
+    "Antes de começar, conversamos sobre o evento, suas referências e o estilo que você prefere. Cada detalhe ajuda a construir o resultado.",
   ],
   // Se tiver outra foto sua (de rosto, sorrindo), troque o nome aqui
   photo: "/rafaela-maquiadora-profissional.webp" as string | undefined,

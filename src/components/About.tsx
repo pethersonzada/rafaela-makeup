@@ -1,11 +1,9 @@
 import Image from "next/image";
 import { about } from "@/lib/content";
-import { whatsappLink } from "@/config/site";
-import { CtaButton } from "./CtaButton";
 
 export function About() {
   return (
-    <section id="sobre" className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 md:grid-cols-2 md:gap-20 md:py-32">
+    <section id="sobre" className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 md:gap-16 md:py-24">
       <div className="relative mx-auto w-full max-w-[540px]">
         <div className="absolute -left-4 -top-4 h-full w-full border border-accent/50" aria-hidden="true" />
         <div className="relative aspect-[4/5] overflow-hidden bg-surface">
@@ -16,8 +14,7 @@ export function About() {
       <div className="pt-8">
         
         <h2 className="editorial-heading">{about.title}</h2>
-        <div className="mt-8 max-w-xl space-y-5 text-[15px] leading-[1.95] text-muted">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
-        <CtaButton href={whatsappLink("sobre")} variant="primary" className="mt-10">Vamos conversar ↗</CtaButton>
+        <div className="mt-6 max-w-xl space-y-4 text-[15px] leading-[1.8] text-muted">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
       </div>
     </section>
   );
