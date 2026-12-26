@@ -17,7 +17,7 @@
 }
 @layer utilities {
   .editorial-label { font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-brand); }
-  .editorial-heading { font-family: var(--font-sans); font-weight: 650; font-size: clamp(2.15rem, 4.4vw, 4.25rem); line-height: 1.07; letter-spacing: -.065em; }
+  .editorial-heading { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.45rem, 5vw, 4.8rem); line-height: 1.12; letter-spacing: -.045em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -25,3 +25,14 @@
 
 /* O diálogo modal impede interação e rolagem acidental da página ao fundo. */
 html:has(.portfolio-dialog[open]) { overflow: hidden; }
+
+/* Movimento discreto, com entrada progressiva sem ocultar conteúdo. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes editorial-rise { from { opacity: .15; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes editorial-image { from { opacity: .35; transform: scale(1.045); } to { opacity: 1; transform: scale(1); } }
+  .editorial-enter { animation: editorial-rise .8s cubic-bezier(.2,.75,.2,1) both; }
+  .editorial-enter-delayed { animation: editorial-rise .95s .16s cubic-bezier(.2,.75,.2,1) both; }
+  .editorial-photo-enter { animation: editorial-image 1.25s cubic-bezier(.2,.75,.2,1) both; }
+  .editorial-photo-hover { transition: transform .75s cubic-bezier(.2,.75,.2,1); }
+  .group:hover .editorial-photo-hover { transform: scale(1.045); }
+}

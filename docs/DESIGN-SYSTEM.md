@@ -18,8 +18,8 @@ A fotografia real é o elemento principal. Interface discreta, legível, local e
 Cores devem passar por medição de contraste com combinações reais, incluindo textos pequenos e fundos de foto. Não declarar conformidade WCAG antes dos testes.
 
 ## Tipografia
-- **Inter** para corpo, navegação, serviços, FAQ, botões e formulários; corpo proposto 16–18px, line-height 1.5–1.7.
-- **Playfair Display** apenas para títulos curtos de caráter editorial, sem itálico excessivo. H1 proposto 36–56px responsivo; H2 28–40px.
+- **Manrope** como família principal para títulos, corpo, navegação, serviços, FAQ, botões e formulários. Corpo 16–18px, line-height 1.5–1.85 conforme contexto.
+- **Playfair Display** reservada para assinaturas e pequenos acentos editoriais, não para todos os títulos. H1 fluido e compacto, H2 de peso 650 e tracking negativo moderado.
 - Evitar uppercase com tracking grande em conteúdos essenciais; texto auxiliar não inferior a 14px sem justificativa e teste.
 - Limitar comprimento de parágrafos a ~60–75 caracteres por linha em desktop.
 
@@ -33,4 +33,12 @@ Cores devem passar por medição de contraste com combinações reais, incluindo
 ## Critérios anti-AI-slop
 Sem depoimentos inventados, números fictícios, fotos sintéticas apresentadas como clientes, ícones decorativos repetidos, carrossel automático, gradientes sem função, glassmorphism ou slogans vagos. Revisão humana da copy antes da publicação.
 
-**Status:** tokens acima observados; a galeria recebeu filtros e ampliação; as demais escalas, componentes interativos e regras são propostas para implementação (issues #3, #6, #7).
+**Status:** tipografia principal Manrope implementada; galeria com composição assimétrica em desktop, serviços em linhas, FAQ em duas colunas, CTA final com alinhamento editorial, rodapé reestruturado. Validar em dispositivos reais antes de considerar a direção de arte homologada.
+
+
+## Composição editorial
+- Alternar módulos com ênfase fotográfica, listas em linhas e blocos de texto, evitando repetir grades de cartões.
+- Manter leitura linear no mobile; assimetria somente a partir de breakpoints seguros.
+- Evitar molduras e ornamentos sem função; contrastar fotografia, espaço negativo e escala tipográfica.
+- A apresentação do trabalho deve preceder explicações longas e preservar acesso rápido ao WhatsApp.
+- Toda alteração estrutural exige smoke tests, axe-core e capturas em 360, 390, 768 e 1440 px antes da publicação.
