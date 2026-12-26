@@ -68,7 +68,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
       </p>
       <ul aria-label="Trabalhos de maquiagem" className="mt-6 grid grid-cols-2 items-start gap-x-3 gap-y-8 md:grid-cols-12 md:gap-x-5 md:gap-y-12">
         {visible.map((item) => (
-          <li key={item.id} className="min-w-0 md:col-span-4 md:[&:nth-child(6n+1)]:col-span-7 md:[&:nth-child(6n+2)]:col-span-5 md:[&:nth-child(6n+3)]:col-span-5 md:[&:nth-child(6n+4)]:col-span-7 md:[&:nth-child(6n+5)]:col-span-6 md:[&:nth-child(6n+6)]:col-span-6">
+          <li key={item.id} className={`min-w-0 ${visible.length === 1 ? "col-span-2 mx-auto w-full max-w-xl md:col-span-12" : visible.length === 2 ? "md:col-span-6" : "md:col-span-4 md:[&:nth-child(6n+1)]:col-span-7 md:[&:nth-child(6n+2)]:col-span-5 md:[&:nth-child(6n+3)]:col-span-5 md:[&:nth-child(6n+4)]:col-span-7 md:[&:nth-child(6n+5)]:col-span-6 md:[&:nth-child(6n+6)]:col-span-6"}` }>
             <button
               type="button"
               aria-haspopup="dialog"
@@ -76,7 +76,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
               className="group block w-full cursor-zoom-in text-left focus-visible:outline-offset-4"
             >
               <span className="relative block aspect-[3/4] overflow-hidden bg-background">
-                <Image src={item.src} alt="" fill sizes="(min-width: 1280px) 55vw, (min-width: 768px) 60vw, 50vw" className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
+                <Image src={item.src} alt="" fill sizes={visible.length === 1 ? "(min-width: 768px) 576px, 100vw" : "(min-width: 1280px) 55vw, (min-width: 768px) 60vw, 50vw"} className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
                 <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-sm bg-background text-xl text-foreground">+</span>
               </span>
               <span className="mt-2 flex flex-col gap-1">

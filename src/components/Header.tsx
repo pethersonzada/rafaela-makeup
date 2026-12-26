@@ -15,8 +15,18 @@ const links = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
+  function closeMenu() { setOpen(false); }
+  function handleMenuKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (!open) return;
+    if (event.key === "Escape") { event.preventDefault(); closeMenu(); toggle.current?.focus(); return; }
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(menuRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []);
+    if (!focusable.length) return;
+    if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); toggle.current?.focus(); }
+  }
   return (
-    <header onKeyDown={e => { if (open && e.key === "Escape") { setOpen(false); toggle.current?.focus(); } }} className="sticky top-0 z-40 border-b border-line/75 bg-background/95 backdrop-blur-xl">
+    <header onKeyDown={handleMenuKeyDown} className="sticky top-0 z-40 border-b border-line/75 bg-background/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] lg:h-[82px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
         <a href="#inicio" className="group flex flex-col leading-none" aria-label="Rafaela Makeup & Beauty, início">
           <span className="font-serif text-[1.65rem] italic tracking-[-.055em] text-foreground group-hover:text-brand">Rafaela<span className="not-italic text-accent">.</span></span>
@@ -30,8 +40,8 @@ export function Header() {
           <span aria-hidden="true" className="text-xl leading-none">{open ? "×" : "☰"}</span>
         </button>
       </div>
-      <nav hidden={!open} id="menu-mobile" aria-label="Menu mobile" className="border-t border-line bg-background px-5 pb-6 shadow-[0_16px_25px_rgba(48,37,31,.08)] lg:hidden">
-          <ul>{links.map((l) => <li key={l.href}><a href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 text-sm">{l.label}</a></li>)}</ul>
+      <nav ref={menuRef} hidden={!open} id="menu-mobile" aria-label="Menu mobile" className="border-t border-line bg-background px-5 pb-6 shadow-[0_16px_25px_rgba(48,37,31,.08)] lg:hidden">
+          <ul>{links.map((l) => <li key={l.href}><a href={l.href} onClick={closeMenu} className="block border-b border-line py-4 text-sm">{l.label}</a></li>)}</ul>
           <CtaButton href={whatsappLink("header")} variant="primary" className="mt-5 w-full">Agendar pelo WhatsApp ↗</CtaButton>
         </nav>
     </header>
