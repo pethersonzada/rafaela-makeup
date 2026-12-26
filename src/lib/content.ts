@@ -7,12 +7,12 @@ import { cacheLife } from "next/cache";
  */
 
 export const hero = {
-  photo: "/rafaela-maquiadora-profissional.webp",
-  photoAlt: "Rafaela com maquiagem e cabelo finalizados",
+  photo: "/portfolio/instagram/rafaela-01.webp",
+  photoAlt: "Maquiagem com olhos marcantes, pele iluminada e gloss, com cabelo ondulado",
   eyebrow: "Rafaela Makeup & Beauty",
-  title: "Maquiagem profissional em Bezerros, PE",
+  title: "Sua beleza, do seu jeito.",
   subtitle:
-    "Maquiagem para noivas, formaturas, festas e outras ocasiões. Conheça meus trabalhos e consulte valores e horários pelo WhatsApp.",
+    "Maquiagens para momentos que merecem ser lembrados. Conheça meus trabalhos e encontre o look que combina com você.",
   primaryCta: "Consultar disponibilidade",
   secondaryCta: "Ver meus trabalhos",
   note: "Informe a data e o tipo de evento para consultar seu orçamento.",
