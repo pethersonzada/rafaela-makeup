@@ -69,6 +69,8 @@ import fs from "node:fs";
       assert.ok(new URL(await quoteButton.getAttribute("href")).searchParams.get("text").includes("disponibilidade"));
       await quote.getByLabel("Ocasião").selectOption("Noivas");
       await quote.getByLabel("Data do evento").fill("2027-06-15");
+      await quote.getByRole("button", { name: "Adicionar estilo ou referência (opcional)" }).click();
+      assert.equal(await quote.getByRole("button", { name: "Ocultar referência" }).getAttribute("aria-expanded"), "true");
       await quote.getByLabel("Estilo ou referência").fill("Pele natural & olhos marcantes");
       const message = new URL(await quoteButton.getAttribute("href")).searchParams.get("text");
       assert.ok(message.includes("Noivas") && message.includes("15/06/2027") && message.includes("Pele natural & olhos marcantes"));
