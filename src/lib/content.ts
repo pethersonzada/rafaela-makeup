@@ -7,7 +7,7 @@ import { cacheLife } from "next/cache";
  */
 
 export const hero = {
-  photo: "/portfolio/instagram/rafaela-01.webp",
+  photo: "/portfolio/instagram/rafaela-11.webp",
   photoAlt: "Maquiagem com olhos marcantes, pele iluminada e gloss, com cabelo ondulado",
   eyebrow: "Rafaela Makeup & Beauty",
   title: "Sua beleza, do seu jeito.",
