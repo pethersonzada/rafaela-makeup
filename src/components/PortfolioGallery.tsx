@@ -12,11 +12,13 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
   const photos = items.filter((item): item is Photo => Boolean(item.src));
   const categories = [...new Set(photos.map((item) => item.category))];
   const [category, setCategory] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const visible = category ? photos.filter((item) => item.category === category) : photos;
+  const displayed = category || showAll ? visible : visible.slice(0, 6);
   const activeIndex = visible.findIndex((item) => item.id === activeId);
   const active = visible[activeIndex];
 
@@ -50,45 +52,47 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      <div role="group" aria-label="Filtrar por ocasião" className="mt-8 flex flex-wrap gap-2">
+      <div role="group" aria-label="Filtrar por ocasião" className="mt-7 flex flex-wrap gap-2">
         {["", ...categories].map((value) => (
           <button
             key={value}
             type="button"
             aria-pressed={category === value}
-            onClick={() => setCategory(value)}
+            onClick={() => { setCategory(value); setShowAll(false); }}
             className={`min-h-11 rounded-sm border px-4 text-sm font-medium transition-colors duration-200 ${category === value ? "border-brand bg-brand text-brand-foreground" : "border-line bg-background text-foreground hover:border-brand hover:text-brand"}`}
           >
             {value || "Todas"}
           </button>
         ))}
       </div>
-      <p role="status" className="mt-4 text-sm text-muted">
-        {visible.length === 1 ? "1 trabalho" : `${visible.length} trabalhos`}
-      </p>
-      <ul aria-label="Trabalhos de maquiagem" className="mt-6 grid grid-cols-2 items-start gap-x-3 gap-y-8 md:grid-cols-12 md:gap-x-5 md:gap-y-12">
-        {visible.map((item) => (
-          <li key={item.id} className="min-w-0 md:col-span-4 md:[&:nth-child(6n+1)]:col-span-7 md:[&:nth-child(6n+2)]:col-span-5 md:[&:nth-child(6n+4)]:col-span-5 md:[&:nth-child(6n+5)]:col-span-7">
+      <p role="status" className="sr-only">{visible.length} trabalhos disponíveis</p>
+      <ul aria-label="Trabalhos de maquiagem" className="mt-7 grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
+        {displayed.map((item) => (
+          <li key={item.id} className="min-w-0">
             <button
               type="button"
               aria-haspopup="dialog"
               onClick={(event) => openPhoto(item.id, event.currentTarget)}
               className="group block w-full cursor-zoom-in text-left focus-visible:outline-offset-4"
             >
-              <span className="relative block aspect-[3/4] overflow-hidden bg-background">
+              <span className="relative block aspect-[3/4] overflow-hidden rounded-sm bg-background">
                 <Image src={item.src} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
-                <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-sm bg-background text-xl text-foreground">+</span>
+                
               </span>
-              <span className="mt-2 flex flex-col gap-1">
-                <span className="text-base font-semibold leading-snug text-foreground group-hover:text-brand">{item.title}</span>
-                <span className="text-sm text-muted">{item.category}</span>
-                <span className="sr-only">Ampliar foto</span>
-              </span>
+              <span className="mt-3 block text-sm font-medium leading-snug text-foreground group-hover:text-brand">{item.title}</span>
+              <span className="sr-only">{item.category} Ampliar foto</span>
             </button>
           </li>
         ))}
       </ul>
       {!visible.length && <p className="mt-6 text-base text-muted">Nenhuma foto disponível nesta ocasião.</p>}
+      {!category && visible.length > 6 && (
+        <div className="mt-9 flex justify-center">
+          <button type="button" aria-expanded={showAll} onClick={() => setShowAll((current) => !current)} className="min-h-11 rounded-sm border border-line px-7 text-sm font-semibold text-foreground transition-colors hover:border-brand hover:text-brand">
+            {showAll ? "Mostrar menos" : `Ver todos os ${visible.length} trabalhos`}
+          </button>
+        </div>
+      )}
       <div className="mt-10">
         <CtaButton href={whatsappLink("portfolio")} variant="primary">Consultar disponibilidade</CtaButton>
       </div>
@@ -112,7 +116,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
             <div className="flex flex-col justify-center gap-4 p-5 sm:p-6">
               <div>
                 <p className="text-sm text-muted">{active.category}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{active.alt}</p>
+                
                 <p className="mt-3 text-sm text-muted">{activeIndex + 1} de {visible.length}</p>
               </div>
               {visible.length > 1 && (

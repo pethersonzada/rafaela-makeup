@@ -6,7 +6,7 @@ export async function Portfolio() {
   const items = await getGallery();
 
   return (
-    <section id="portfolio" className="bg-surface py-20 md:py-28" aria-labelledby="portfolio-heading">
+    <section id="portfolio" className="bg-surface py-16 md:py-24" aria-labelledby="portfolio-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-end gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)]">
           <div>
