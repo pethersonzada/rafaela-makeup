@@ -19,8 +19,8 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const visible = category ? photos.filter((item) => item.category === category) : photos;
   const displayed = category || showAll ? visible : visible.slice(0, 6);
-  const activeIndex = visible.findIndex((item) => item.id === activeId);
-  const active = visible[activeIndex];
+  const activeIndex = displayed.findIndex((item) => item.id === activeId);
+  const active = displayed[activeIndex];
 
   function openPhoto(id: string, trigger: HTMLButtonElement) {
     const dialog = dialogRef.current;
@@ -38,9 +38,9 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
   }
 
   function navigate(direction: number) {
-    if (visible.length < 2 || activeIndex < 0) return;
-    const nextIndex = (activeIndex + direction + visible.length) % visible.length;
-    setActiveId(visible[nextIndex].id);
+    if (displayed.length < 2 || activeIndex < 0) return;
+    const nextIndex = (activeIndex + direction + displayed.length) % displayed.length;
+    setActiveId(displayed[nextIndex].id);
   }
 
   function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
@@ -77,7 +77,6 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
             >
               <span className="relative block aspect-[3/4] overflow-hidden rounded-sm bg-background">
                 <Image src={item.src} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
-                
               </span>
               <span className="mt-3 block text-sm font-medium leading-snug text-foreground group-hover:text-brand">{item.title}</span>
               <span className="sr-only">{item.category} Ampliar foto</span>
@@ -93,7 +92,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
           </button>
         </div>
       )}
-      <div className="mt-10">
+      <div className="mt-8 flex justify-center">
         <CtaButton href={whatsappLink("portfolio")} variant="primary">Consultar disponibilidade</CtaButton>
       </div>
 
@@ -116,10 +115,9 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
             <div className="flex flex-col justify-center gap-4 p-5 sm:p-6">
               <div>
                 <p className="text-sm text-muted">{active.category}</p>
-                
-                <p className="mt-3 text-sm text-muted">{activeIndex + 1} de {visible.length}</p>
+                <p className="mt-3 text-sm text-muted">{activeIndex + 1} de {displayed.length}</p>
               </div>
-              {visible.length > 1 && (
+              {displayed.length > 1 && (
                 <div className="grid grid-cols-2 gap-2">
                   <button type="button" onClick={() => navigate(-1)} className="min-h-11 border border-line px-2 text-sm font-semibold hover:border-brand">Anterior</button>
                   <button type="button" onClick={() => navigate(1)} className="min-h-11 border border-line px-2 text-sm font-semibold hover:border-brand">Próxima</button>
