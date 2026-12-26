@@ -29,7 +29,7 @@ export function Header() {
     <header onKeyDown={handleMenuKeyDown} className="sticky top-0 z-40 border-b border-line/75 bg-background/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] lg:h-[82px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
         <a href="#inicio" className="group flex flex-col leading-none" aria-label="Rafaela Makeup & Beauty, início">
-          <span className="font-serif text-[1.65rem] italic tracking-[-.055em] text-foreground group-hover:text-brand">Rafaela<span className="not-italic text-accent">.</span></span>
+          <span className="font-serif text-[1.85rem] italic tracking-[-.055em] text-foreground group-hover:text-brand">Rafaela<span className="not-italic text-accent">.</span></span>
           <span className="mt-1 text-[8px] font-semibold uppercase tracking-[.32em] text-muted">makeup & beauty</span>
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">

@@ -76,7 +76,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
               className="group block w-full cursor-zoom-in text-left focus-visible:outline-offset-4"
             >
               <span className="relative block aspect-[3/4] overflow-hidden bg-background">
-                <Image src={item.src} alt="" fill sizes={visible.length === 1 ? "(min-width: 768px) 576px, 100vw" : "(min-width: 1280px) 55vw, (min-width: 768px) 60vw, 50vw"} className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
+                <Image src={item.src} alt="" fill sizes={visible.length === 1 ? "(min-width: 768px) 576px, 100vw" : "(min-width: 1280px) 55vw, (min-width: 768px) 60vw, 50vw"} className="editorial-photo-hover object-cover object-top" />
                 <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-sm bg-background text-xl text-foreground">+</span>
               </span>
               <span className="mt-2 flex flex-col gap-1">

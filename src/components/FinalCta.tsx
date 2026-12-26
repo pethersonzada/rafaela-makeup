@@ -9,7 +9,7 @@ export function FinalCta() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] md:items-end md:gap-16 md:py-36">
         <div>
           <p className="mb-7 text-xs font-semibold uppercase tracking-[.2em] text-[#d7b7a4]">Seu momento começa aqui</p>
-          <h2 className="max-w-3xl font-sans text-[clamp(2.5rem,5.5vw,5.2rem)] font-semibold leading-[1.06] tracking-[-.065em] text-balance">{finalCta.title}</h2>
+          <h2 className="max-w-3xl font-serif text-[clamp(2.75rem,5.8vw,5.5rem)] font-medium leading-[1.1] tracking-[-.045em] text-balance">{finalCta.title}</h2>
         </div>
         <div className="md:pb-2">
           <p className="max-w-md text-base leading-8 text-dark-foreground/75">{finalCta.text}</p>
