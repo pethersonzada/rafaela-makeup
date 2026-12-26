@@ -66,7 +66,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
         ))}
       </div>
       <p role="status" className="sr-only">{visible.length} trabalhos disponíveis</p>
-      <ul aria-label="Trabalhos de maquiagem" className="mt-7 grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
+      <ul aria-label="Trabalhos de maquiagem" className="mt-7 grid grid-cols-2 items-start gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
         {displayed.map((item) => (
           <li key={item.id} className="min-w-0">
             <button
@@ -78,7 +78,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
               <span className="relative block aspect-[3/4] overflow-hidden rounded-sm bg-background">
                 <Image src={item.src} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.025]" />
               </span>
-              <span className="mt-3 block text-sm font-medium leading-snug text-foreground group-hover:text-brand">{item.title}</span>
+              <span className="mt-2 block text-sm font-medium leading-snug text-foreground group-hover:text-brand">{item.title}</span>
               <span className="sr-only">{item.category} Ampliar foto</span>
             </button>
           </li>
