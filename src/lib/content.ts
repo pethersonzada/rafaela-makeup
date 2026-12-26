@@ -94,47 +94,75 @@ export type GalleryItem = {
 
 const gallery: GalleryItem[] = [
   {
-    id: "g1",
-    title: "Casamento civil",
-    category: "Noivas",
-    src: "/maquiagem-casamento-civil.webp",
-    alt: "Maquiagem para casamento civil",
+    "id": "insta-01",
+    "title": "Beleza sofisticada",
+    "category": "Social",
+    "src": "/portfolio/instagram/rafaela-01.webp",
+    "alt": "Retrato com cabelo longo ondulado, sobrancelhas definidas, delineado, blush e gloss."
   },
   {
-    id: "g2",
-    title: "Formatura",
-    category: "Formaturas",
-    src: "/maquiagem-formatura.webp",
-    alt: "Maquiagem e penteado para formatura",
+    "id": "insta-02",
+    "title": "Produção para festa",
+    "category": "Festas",
+    "src": "/portfolio/instagram/rafaela-02.webp",
+    "alt": "Retrato noturno, rabo alto, argolas douradas e top preto; sombra e gloss, olhar por cima do ombro."
   },
   {
-    id: "g3",
-    title: "Natural sofisticada",
-    category: "Social",
-    src: "/maquiagem-social-natural.webp",
-    alt: "Maquiagem social básica com pele natural",
+    "id": "insta-03",
+    "title": "São João em vermelho",
+    "category": "Festas",
+    "src": "/portfolio/instagram/rafaela-03.webp",
+    "alt": "Retrato beauty em fundo claro, blusa preta de gola alta, batom vermelho marcante, delineado gatinho e blush rosado; mãos perto do ombro."
   },
   {
-    id: "g4",
-    title: "Glow de festa",
-    category: "Social",
-    src: "/maquiagem-social-pele-iluminada.webp",
-    alt: "Maquiagem social com pele luminosa",
+    "id": "insta-08",
+    "title": "Glam iluminado",
+    "category": "Festas",
+    "src": "/portfolio/instagram/rafaela-08.webp",
+    "alt": "Cabelo cacheado com mechas loiras, sombra cintilante, pele glow e gloss rosa; top preto, mão nos cachos."
   },
   {
-    id: "g5",
-    title: "Olhar marcante",
-    category: "Social",
-    src: "/maquiagem-social-olhar-marcante.webp",
-    alt: "Maquiagem social com olhar marcante e batom vermelho",
+    "id": "insta-11",
+    "title": "Beauty natural",
+    "category": "Social",
+    "src": "/portfolio/instagram/rafaela-11.webp",
+    "alt": "Maquiagem com cílios marcados, sombra cintilante, blush e gloss malva; blusa preta ombro a ombro."
   },
   {
-    id: "g6",
-    title: "Carnaval",
-    category: "Festas",
-    src: "/maquiagem-colorida-carnaval.webp",
-    alt: "Maquiagem colorida para carnaval",
+    "id": "insta-12",
+    "title": "Carnaval com personalidade",
+    "category": "Festas",
+    "src": "/portfolio/instagram/rafaela-12.webp",
+    "alt": "Make rosa e branca com delineado, blush marcado, pedrinhas no rosto e gloss marrom-rosado; retrato frontal, top pink."
   },
+  {
+    "id": "insta-14",
+    "title": "Social elegante",
+    "category": "Social",
+    "src": "/portfolio/instagram/rafaela-14.webp",
+    "alt": "Produção de masterclass em maquiagem social: delineado gatinho, gloss nude, top preto tomara que caia e argolas douradas; mãos junto ao rosto."
+  },
+  {
+    "id": "insta-17",
+    "title": "Formatura em azul",
+    "category": "Formaturas",
+    "src": "/portfolio/instagram/rafaela-17.webp",
+    "alt": "Formanda de vestido azul-marinho de cetim, penteado com trança/coque e cachos; sombra marrom, delineado e gloss rosa."
+  },
+  {
+    "id": "insta-20",
+    "title": "Esfumado marcante",
+    "category": "Festas",
+    "src": "/portfolio/instagram/rafaela-20.webp",
+    "alt": "Esfumado marcante em tons quentes, gloss nude, rabo lateral ondulado e corset jeans; mão junto ao pescoço."
+  },
+  {
+    "id": "insta-22",
+    "title": "Pele glow",
+    "category": "Social",
+    "src": "/portfolio/instagram/rafaela-22.webp",
+    "alt": "Resultado de curso: pele glow, sombra rosada suave, gloss rosa, cabelo preso repartido ao meio e top preto tomara que caia."
+  }
 ];
 
 export async function getGallery(): Promise<GalleryItem[]> {
